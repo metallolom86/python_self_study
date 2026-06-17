@@ -1,14 +1,11 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
-from typing import Annotated
-
 from app.database import get_db
 from app.schemas import ItemCreate, ItemResponse
 from app.service import items as item_service
 
 router = APIRouter(prefix="/items", tags=["items"])
 
-#Annotated[ItemCreate, Depends()]
 
 @router.post("", response_model=ItemResponse)
 def create_item(item: ItemCreate, db: Session = Depends(get_db)):
@@ -30,6 +27,7 @@ def update_item(item_id: int, payload: ItemCreate, db: Session = Depends(get_db)
     return item_service.update_item(db, item_id, payload)
 
 
-@router.delete("/{item_id}", response_model=dict)
+@router.delete("/{item_id}")
 def delete_item(item_id: int, db: Session = Depends(get_db)):
-    return item_service.delete_item(db, item_id)
+    item_service.delete_item(db, item_id)
+    return {"message": "Item deleted successfully"}

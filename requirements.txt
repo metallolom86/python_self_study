@@ -6,3 +6,4 @@ pydantic
 authx
 bcrypt
 alembic
+python-dotenv
